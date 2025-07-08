@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberJava | Code the Matrix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a18 0%, #0f0f2d 100%);
+            color: #e0e0ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cyberpunk grid background */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(155, 25, 245, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(155, 25, 245, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+        }
+
+        /* Neon glow effects */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(155, 25, 245, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            100% { opacity: 0.7; }
+        }
+
+        .cyber-container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(10, 10, 24, 0.85);
+            border: 1px solid rgba(155, 25, 245, 0.3);
+            border-radius: 8px;
+            box-shadow: 
+                0 0 30px rgba(155, 25, 245, 0.3),
+                0 0 60px rgba(25, 245, 155, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Scanline animation */
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(transparent, rgba(25, 245, 155, 0.6), transparent);
+            animation: scan 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { top: -10px; }
+            100% { top: 100%; }
+        }
+
+        /* Glitch effect for header */
+        .glitch-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            position: relative;
+            color: #fff;
+            letter-spacing: 4px;
+            text-shadow: 
+                0 0 10px #9b19f5,
+                0 0 20px #9b19f5,
+                0 0 40px #19f59b,
+                0 0 80px #19f59b;
+            animation: glitch-anim 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 4px;
+            text-shadow: 
+                -3px 0 rgba(255, 0, 0, 0.7),
+                3px 0 rgba(0, 255, 0, 0.7);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -4px;
+            text-shadow: 
+                -3px 0 rgba(0, 0, 255, 0.7),
+                3px 0 rgba(255, 0, 255, 0.7);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(73px, 9999px, 99px, 0); }
+        }
+
+        .sub-heading {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+            color: #19f59b;
+            text-shadow: 0 0 10px rgba(25, 245, 155, 0.4);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .cyber-card {
+            background: rgba(20, 20, 40, 0.6);
+            border: 1px solid rgba(155, 25, 245, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 10px 25px rgba(155, 25, 245, 0.4),
+                0 0 30px rgba(25, 245, 155, 0.3);
+            border-color: rgba(25, 245, 155, 0.5);
+        }
+
+        .cyber-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #9b19f5, #19f59b);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .cyber-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #19f59b;
+            text-shadow: 0 0 10px rgba(25, 245, 155, 0.7);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .card-desc {
+            color: #b0b0e0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .cyber-btn {
+            background: linear-gradient(45deg, #9b19f5, #19f59b);
+            color: #000;
+            border: none;
+            padding: 20px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 20px #9b19f5,
+                0 0 40px #19f59b;
+            animation: pulse-btn 2s infinite;
+        }
+
+        .cyber-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 30px #9b19f5,
+                0 0 60px #19f59b;
+            animation: none;
+            letter-spacing: 4px;
+        }
+
+        .cyber-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 20px #9b19f5, 0 0 40px #19f59b; }
+            50% { box-shadow: 0 0 30px #9b19f5, 0 0 60px #19f59b; }
+            100% { box-shadow: 0 0 20px #9b19f5, 0 0 40px #19f59b; }
+        }
+
+        .binary-code {
+            position: absolute;
+            color: rgba(25, 245, 155, 0.15);
+            font-size: 1.2rem;
+            user-select: none;
+            z-index: -1;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 3rem;
+            }
+            
+            .sub-heading {
+                font-size: 1.2rem;
+            }
+            
+            .cyber-container {
+                padding: 20px;
+            }
+            
+            .cyber-card {
+                padding: 20px;
+            }
+            
+            .cyber-btn {
+                font-size: 1.2rem;
+                padding: 16px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .glitch {
+                font-size: 2.2rem;
+            }
+            
+            .sub-heading {
+                font-size: 1rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+            
+            .card-desc {
+                font-size: 1rem;
+            }
+            
+            .cyber-btn {
+                font-size: 1.1rem;
+                padding: 14px 30px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Binary rain background -->
+    <div class="binary-code" style="top: 10%; left: 5%;">0101010101010101</div>
+    <div class="binary-code" style="top: 20%; left: 15%;">1010101010101010</div>
+    <div class="binary-code" style="top: 30%; left: 8%;">0011001100110011</div>
+    <div class="binary-code" style="top: 40%; left: 25%;">1100110011001100</div>
+    <div class="binary-code" style="top: 50%; left: 12%;">0101101001011010</div>
+    <div class="binary-code" style="top: 60%; left: 18%;">1010010110100101</div>
+    <div class="binary-code" style="top: 70%; left: 7%;">0110100101101001</div>
+    <div class="binary-code" style="top: 80%; left: 22%;">1001011010010110</div>
+    
+    <div class="cyber-container">
+        <div class="scan-line"></div>
+        
+        <div class="glitch-wrapper">
+            <h1 class="glitch" data-text="Code the Matrix with Java">Code the Matrix with Java</h1>
+            <p class="sub-heading">
+                Unlock next-level development power and become a cybernetic coding warrior. Our intensive Java training transforms you into an elite developer capable of building enterprise-grade systems that shape the digital future.
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3 class="card-title">Object-Oriented Programming</h3>
+                <p class="card-desc">Master Java's core OOP principles - encapsulation, inheritance, polymorphism - to build robust, maintainable systems.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="card-title">Cross-Platform Development</h3>
+                <p class="card-desc">Build powerful desktop and mobile applications that run seamlessly across operating systems and devices.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="card-title">Enterprise Backend Frameworks</h3>
+                <p class="card-desc">Master industry-standard tools like Spring Boot and Hibernate to build scalable, high-performance backend systems.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="card-title">Real-World Projects</h3>
+                <p class="card-desc">Develop enterprise-grade applications solving actual business challenges, from banking systems to e-commerce platforms.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 class="card-title">JVM Performance Tuning</h3>
+                <p class="card-desc">Optimize Java applications for maximum speed and efficiency through advanced JVM configuration and garbage collection techniques.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h3 class="card-title">Advanced Multithreading</h3>
+                <p class="card-desc">Harness the power of concurrent programming to build responsive, high-throughput applications that leverage modern multi-core processors.</p>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <button class="cyber-btn">Start Training</button>
+        </div>
+    </div>
+    
+    <script>
+        // Add glitch effect to cards on hover
+        document.querySelectorAll('.cyber-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const glitch = document.createElement('div');
+                glitch.style.position = 'absolute';
+                glitch.style.top = '0';
+                glitch.style.left = '0';
+                glitch.style.width = '100%';
+                glitch.style.height = '100%';
+                glitch.style.background = 'rgba(155, 25, 245, 0.1)';
+                glitch.style.zIndex = '1';
+                glitch.style.opacity = '0';
+                glitch.style.animation = 'glitch-card 0.3s linear';
+                card.appendChild(glitch);
+                
+                setTimeout(() => {
+                    card.removeChild(glitch);
+                }, 300);
+            });
+        });
+        
+        // Add more binary elements dynamically
+        for (let i = 0; i < 15; i++) {
+            const binary = document.createElement('div');
+            binary.className = 'binary-code';
+            binary.textContent = Math.random().toString(2).substring(2, 18);
+            binary.style.left = `${Math.random() * 100}%`;
+            binary.style.animationDuration = `${20 + Math.random() * 30}s`;
+            binary.style.animationDelay = `-${Math.random() * 20}s`;
+            binary.style.opacity = 0.1 + Math.random() * 0.1;
+            document.body.appendChild(binary);
+        }
+        
+        // Button hover effect
+        const cyberBtn = document.querySelector('.cyber-btn');
+        cyberBtn.addEventListener('mouseenter', () => {
+            cyberBtn.style.background = 'linear-gradient(45deg, #19f59b, #9b19f5)';
+        });
+        
+        cyberBtn.addEventListener('mouseleave', () => {
+            cyberBtn.style.background = 'linear-gradient(45deg, #9b19f5, #19f59b)';
+        });
+    </script>
+</body>
+</html>

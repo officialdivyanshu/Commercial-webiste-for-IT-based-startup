@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Business Systems Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00f7ff;
+            --neon-pink: #ff00ea;
+            --neon-purple: #9d00ff;
+            --dark-bg: #050510;
+            --card-bg: rgba(15, 15, 35, 0.8);
+            --grid-line: rgba(0, 247, 255, 0.1);
+        }
+
+        body {
+            background: var(--dark-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Exo 2', sans-serif;
+            overflow-x: hidden;
+            color: #e0e0ff;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(157, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 234, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, #050510, #020208);
+            z-index: -2;
+        }
+
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .cyber-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 
+                0 0 15px var(--neon-blue),
+                0 0 30px rgba(0, 247, 255, 0.2),
+                inset 0 0 10px rgba(0, 247, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 40px;
+            background: rgba(10, 10, 25, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .cyber-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        .cyber-subtitle {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #e0e0ff;
+            text-shadow: 0 0 10px rgba(224, 224, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-purple);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 0 15px var(--neon-purple),
+                0 0 30px rgba(157, 0, 255, 0.3);
+            border-color: var(--neon-pink);
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(157, 0, 255, 0.2), transparent);
+            transition: all 0.8s ease;
+            z-index: -1;
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            background: rgba(20, 20, 40, 0.6);
+            border: 1px solid var(--neon-blue);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            animation: glitch 4s infinite;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-content {
+            color: #c0c0ff;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-pill {
+            background: rgba(157, 0, 255, 0.2);
+            border: 1px solid var(--neon-purple);
+            color: var(--neon-blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-pill:hover {
+            background: rgba(255, 0, 234, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .cyber-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 18px 50px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 15px var(--neon-pink),
+                0 0 30px rgba(157, 0, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .cyber-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 25px var(--neon-pink),
+                0 0 50px rgba(157, 0, 255, 0.8);
+            animation: none;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 120%;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(1px);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--neon-blue), transparent 70%);
+            top: 10%;
+            left: 5%;
+            animation-duration: 8s;
+        }
+
+        .element-2 {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, var(--neon-pink), transparent 70%);
+            bottom: 20%;
+            right: 8%;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+
+        .element-3 {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+            top: 40%;
+            right: 15%;
+            animation-duration: 7s;
+            animation-delay: 0.5s;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(15px); }
+            50% { transform: translateY(10px) translateX(-10px); }
+            75% { transform: translateY(-15px) translateX(-15px); }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-purple); }
+            50% { text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-purple); }
+            100% { text-shadow: 0 0 10px var(--neon-blue), 0 0 40px var(--neon-pink); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px var(--neon-pink), 0 0 30px rgba(157, 0, 255, 0.5); }
+            50% { box-shadow: 0 0 25px var(--neon-pink), 0 0 50px rgba(157, 0, 255, 0.8); }
+            100% { box-shadow: 0 0 15px var(--neon-pink), 0 0 30px rgba(157, 0, 255, 0.5); }
+        }
+
+        @keyframes glitch {
+            0%, 100% {
+                transform: translate(0);
+                text-shadow: 0 0 5px var(--neon-blue);
+            }
+            1%, 3% {
+                transform: translate(-2px, 2px);
+                text-shadow: -2px 0 5px var(--neon-pink), 2px 0 5px var(--neon-blue);
+            }
+            2%, 4% {
+                transform: translate(2px, -2px);
+                text-shadow: 2px 0 5px var(--neon-purple), -2px 0 5px var(--neon-pink);
+            }
+            5% {
+                transform: translate(0);
+                text-shadow: none;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .cyber-title {
+                font-size: 3.2rem;
+            }
+            
+            .cyber-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cyber-container {
+                padding: 20px;
+            }
+            
+            .cyber-title {
+                font-size: 2.5rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    
+    <div class="floating-element element-1"></div>
+    <div class="floating-element element-2"></div>
+    <div class="floating-element element-3"></div>
+    
+    <div class="cyber-container">
+        <div class="cyber-header">
+            <h1 class="cyber-title">Architect the Digital Core</h1>
+            <p class="cyber-subtitle">
+                In the neon-lit corridors of the digital enterprise, systems are your architecture. Forge the backbone of tomorrow's corporations with cutting-edge ERP, CRM, and SCM mastery. Design secure, high-performance systems that transform raw data into corporate power. Become the architect who doesn't just adapt to the future—but builds it.
+            </p>
+        </div>
+        
+        <div class="content-grid">
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h2 class="card-title">System Architecture</h2>
+                </div>
+                <p class="card-content">
+                    Design and integrate complex business systems that form the digital backbone of modern enterprises. Master service-oriented architecture and microservices for seamless interoperability.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">SOA</span>
+                    <span class="tech-pill">Microservices</span>
+                    <span class="tech-pill">API Integration</span>
+                    <span class="tech-pill">Middleware</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2 class="card-title">ERP/CRM/SCM Systems</h2>
+                </div>
+                <p class="card-content">
+                    Command enterprise-grade systems that drive global operations. Implement, customize, and optimize platforms that manage resources, customers, and supply chains at scale.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">SAP</span>
+                    <span class="tech-pill">Oracle</span>
+                    <span class="tech-pill">Salesforce</span>
+                    <span class="tech-pill">Microsoft Dynamics</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h2 class="card-title">Process Modeling</h2>
+                </div>
+                <p class="card-content">
+                    Map, analyze, and optimize business workflows using BPMN 2.0. Identify bottlenecks and design efficient processes that maximize throughput and minimize operational friction.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">BPMN</span>
+                    <span class="tech-pill">UML</span>
+                    <span class="tech-pill">Workflow Automation</span>
+                    <span class="tech-pill">Value Stream Mapping</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2 class="card-title">Security & Performance</h2>
+                </div>
+                <p class="card-content">
+                    Fortify enterprise systems against cyber threats while optimizing for peak performance. Implement zero-trust architectures and high-availability solutions.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">Zero Trust</span>
+                    <span class="tech-pill">Load Balancing</span>
+                    <span class="tech-pill">Disaster Recovery</span>
+                    <span class="tech-pill">Compliance</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h2 class="card-title">Digital Transformation</h2>
+                </div>
+                <p class="card-content">
+                    Lead organizational evolution from legacy systems to cloud-native architectures. Develop transformation roadmaps that align technology with business objectives.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">Cloud Migration</span>
+                    <span class="tech-pill">AI Integration</span>
+                    <span class="tech-pill">IoT Systems</span>
+                    <span class="tech-pill">Change Management</span>
+                </div>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 class="card-title">Enterprise Intelligence</h2>
+                </div>
+                <p class="card-content">
+                    Implement advanced analytics and AI across business systems. Transform operational data into strategic insights that drive competitive advantage.
+                </p>
+                <div class="tech-list">
+                    <span class="tech-pill">Business Intelligence</span>
+                    <span class="tech-pill">Predictive Analytics</span>
+                    <span class="tech-pill">Data Warehousing</span>
+                    <span class="tech-pill">Machine Learning</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <button class="cyber-btn">Transform with Systems</button>
+        </div>
+    </div>
+
+    <script>
+        // Add glitch effect to icons on hover
+        document.addEventListener('DOMContentLoaded', function() {
+            const icons = document.querySelectorAll('.card-icon');
+            
+            icons.forEach(icon => {
+                icon.addEventListener('mouseenter', () => {
+                    icon.style.animation = 'glitch 0.5s';
+                });
+                
+                icon.addEventListener('mouseleave', () => {
+                    icon.style.animation = 'glitch 4s infinite';
+                });
+            });
+            
+            // Button hover effect
+            const cyberBtn = document.querySelector('.cyber-btn');
+            cyberBtn.addEventListener('mouseenter', () => {
+                cyberBtn.style.background = 'linear-gradient(45deg, var(--neon-pink), var(--neon-purple))';
+            });
+            cyberBtn.addEventListener('mouseleave', () => {
+                cyberBtn.style.background = 'linear-gradient(45deg, var(--neon-purple), var(--neon-pink))';
+            });
+            
+            // Add subtle floating effect to cards
+            const cards = document.querySelectorAll('.cyber-card');
+            cards.forEach((card, index) => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

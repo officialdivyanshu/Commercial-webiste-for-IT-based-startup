@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitabridge IT Solutions | IT Training & Placement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --dark-bg: #0A0A0A;
+            --darker-bg: #121212;
+            --card-bg: #1a1a1a;
+            --accent-blue: #00FFFF;
+            --accent-green: #00FF7F;
+            --accent-purple: #9B30FF;
+            --text-light: #f0f0f0;
+            --text-gray: #b0b0b0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(155, 48, 255, 0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--accent-blue);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(155, 48, 255, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .logo img {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)); }
+            50% { filter: drop-shadow(0 0 35px rgba(0, 255, 255, 1)); }
+            100% { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, rgba(155, 48, 255, 0.1), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(0, 255, 255, 0.1), transparent 40%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            color: var(--dark-bg);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(155, 48, 255, 0.5);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--darker-bg);
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .tech-item {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Services */
+        .services {
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple), var(--accent-green));
+            z-index: -1;
+            border-radius: 17px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        /* Job and Placement Support Section */
+        .placement-section {
+            background: var(--darker-bg);
+            position: relative;
+        }
+
+        .placement-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .placement-content {
+            flex: 1;
+        }
+
+        .placement-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .placement-content p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        .placement-features {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .placement-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .placement-features i {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+        }
+
+        .placement-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .illustration-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-blue);
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 247, 255, 0.5); }
+            to { box-shadow: 0 0 30px rgba(0, 247, 255, 0.8), 0 0 40px rgba(0, 247, 255, 0.6); }
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+
+        .testimonial {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Add glowing effect to service cards */
+        .service-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item:hover {
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400%;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: glowing 20s linear infinite;
+        }
+
+        .service-item:hover::before {
+            opacity: 0.7;
+        }
+
+        /* Enhance placement section glow */
+        .placement-container {
+            box-shadow: 0 0 30px rgba(0, 123, 255, 0.3);
+            animation: glow-pulse 3s infinite alternate;
+        }
+
+        @keyframes glow-pulse {
+            0% {
+                box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(0, 123, 255, 0.6);
+            }
+        }
+
+        .illustration-placeholder {
+            animation: glow-briefcase 2s infinite alternate;
+        }
+
+        @keyframes glow-briefcase {
+            0% {
+                box-shadow: 0 0 15px rgba(0, 123, 255, 0.5), 0 0 30px rgba(0, 123, 255, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 25px rgba(0, 123, 255, 0.8), 0 0 50px rgba(0, 123, 255, 0.5);
+            }
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--darker-bg);
+            padding: 80px 0;
+        }
+
+        .testimonials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .testimonial-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .testimonial-content {
+            padding: 20px;
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--accent-blue);
+        }
+
+        .testimonial-author p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .testimonial-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: rgba(0, 123, 255, 0.2);
+        }
+
+        /* Vertical Sliding Carousel */
+        .testimonials-container-vertical {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testimonials-track-vertical {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: slide-vertical 30s linear infinite;
+        }
+
+        .testimonial-item-vertical {
+            background: white;
+            border-left: 4px solid #4e54c8;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 10px 0;
+            padding: 15px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        @keyframes slide-vertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--darker-bg);
+            padding: 80px 0;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-text {
+            color: var(--text-light);
+        }
+
+        .contact-text a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-purple);
+            text-shadow: 0 0 10px rgba(155, 48, 255, 0.5);
+        }
+
+        /* Tagline Animation */
+        .tagline-container {
+            min-height: 60px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            color: #00ffff;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+
+        .tagline-slider {
+            animation: slide 10s infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateY(0); }
+            33% { transform: translateY(-60px); }
+            66% { transform: translateY(-120px); }
+            100% { transform: translateY(0); }
+        }
+
+        .tagline {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Floating Social Buttons */
+        .floating-social {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--accent-cyan), 0 0 25px var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .linkedin:hover { background: #0077B5; }
+        .whatsapp:hover { background: #25D366; }
+        .facebook:hover { background: #3b5998; }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="spaceBackground" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
+    <script src="spaceBackground.js"></script>
+
+    <!-- Floating Social Media Buttons -->
+    <div class="floating-social">
+        <a href="https://www.linkedin.com/company/vitabridgeitsolutions" target="_blank" class="social-btn linkedin">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://wa.me/919042906675" target="_blank" class="social-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/vitabridgeitsolutions" target="_blank" class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="vb_logo-png.png" alt="Vitabridge Logo" style="height: 100px; filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1));">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#placement">Job & Placement Support</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Bridge Your <span>IT Skills</span> with Vitabridge</h1>
+            <div class="hero-btns">
+                <a href="#services" class="btn btn-primary">Explore Our Expertise</a>
+                <a href="#contact" class="btn">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python Training</h3>
+                    <p>Comprehensive Python programming training covering fundamentals, OOP, web frameworks (Django, Flask), and data analysis libraries.</p>
+                    <a href="py_program.html" class="btn">Learn more</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3>Java Training</h3>
+                    <p>Master Java programming with our expert-led courses covering core Java, advanced concepts, Spring framework, and enterprise development.</p>
+                    <a href="java_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Learn cloud technologies (AWS, Azure, GCP) and DevOps practices including CI/CD, Docker, Kubernetes, and infrastructure as code.</p>
+                    <a href="devOPS_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Science</h3>
+                    <p>Data Science training covering statistics, machine learning, data visualization, and big data technologies for analytics professionals.</p>
+                    <a href="datasci_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>SQL & NoSQL</h3>
+                    <p>Master database technologies including MySQL, PostgreSQL, MongoDB, and Cassandra.</p>
+                    <a href="sql_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Data Analysis</h3>
+                    <p>Learn data engineering, data science, and visualization with Tableau and Power BI.</p>
+                    <a href="dataanalysis_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Quantitative Analysis</h3>
+                    <p>Master quantitative methods for finance, business analytics, and decision-making.</p>
+                    <a href="quantitative_analysis_training.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Business Systems</h3>
+                    <p>Implement and optimize enterprise systems like Salesforce, Workday, and ServiceNow.</p>
+                    <a href="buisness_system_training.html" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job and Placement Support Section -->
+    <section id="placement" class="placement-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Job & Placement Support</h2>
+                <p>Comprehensive career services to launch your IT career</p>
+            </div>
+            <div class="placement-container">
+                <div class="placement-content">
+                    <h3>Accelerate Your Career</h3>
+                    <p>Vitabridge offers end-to-end placement support including resume building, mock interviews, and direct connections with our hiring partners.</p>
+                    <ul class="placement-features">
+                        <li><i class="fas fa-check-circle"></i> Personalized career counseling</li>
+                        <li><i class="fas fa-check-circle"></i> Technical interview preparation</li>
+                        <li><i class="fas fa-check-circle"></i> Access to exclusive job portals</li>
+                        <li><i class="fas fa-check-circle"></i> Industry networking events</li>
+                        <li><i class="fas fa-check-circle"></i> Internship opportunities</li>
+                        <li><i class="fas fa-check-circle"></i> Ongoing career support</li>
+                    </ul>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-value">95%</div>
+                            <div class="stat-label">Placement Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">300+</div>
+                            <div class="stat-label">Hiring Partners</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24hrs</div>
+                            <div class="stat-label">Average Interview Call</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn btn-pulse" style="font-size: 1.1rem; padding: 12px 25px;">🚀 Launch Your Career Now</a>
+                    
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Vitabridge's placement team connected me with 3 interviews before I even completed my course! Landed my dream job at a Fortune 500 company."</p>
+                        <p class="testimonial-author">- Priya Sharma, Data Scientist</p>
+                    </div>
+                </div>
+                <div class="placement-image">
+                    <!-- Placeholder for an illustration -->
+                    <div class="illustration-placeholder">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Students Say</h2>
+                <p>Real success stories from Vitabridge graduates</p>
+            </div>
+            
+            <div class="testimonials-list">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"Coming from a non-IT background, I was nervous about switching careers. But Vitabridge's Python program gave me both the skills and confidence. Six months after completing the course, I'm working as a software engineer!"</p>
+                        <div class="testimonial-author">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Software Engineer at TechMahindra</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"I was amazed by how personalized the placement support was. They didn't just send my resume out - they helped me identify companies that matched my skills and career goals. Getting three offers before graduation was beyond my expectations!"</p>
+                        <div class="testimonial-author">
+                            <h4>Priya Sharma</h4>
+                            <p>Data Scientist at Google</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"The DevOps program was challenging but worth every minute. What I loved most was working on actual AWS infrastructure. When I started my job, I felt prepared because I'd already done similar work during training."</p>
+                        <div class="testimonial-author">
+                            <h4>Amit Patel</h4>
+                            <p>DevOps Engineer at Amazon</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"As a Java developer with 3 years experience, I needed to upskill to advance. Vitabridge's advanced Java modules covered exactly what the industry is using now. My promotion to senior developer came just 2 months after completing the course!"</p>
+                        <div class="testimonial-author">
+                            <h4>Sneha Reddy</h4>
+                            <p>Senior Java Developer at Infosys</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"The salary negotiation workshop was a game-changer! I learned how to confidently discuss compensation. Combined with my new Azure skills, I doubled my salary - something I wouldn't have dreamed possible a year ago."</p>
+                        <div class="testimonial-author">
+                            <h4>Vikram Singh</h4>
+                            <p>Cloud Architect at Microsoft</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 6 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"What set Vitabridge apart for me was the post-placement support. Even after I got my data analyst role, my mentor checked in monthly for six months. That ongoing guidance helped me navigate my new workplace successfully."</p>
+                        <div class="testimonial-author">
+                            <h4>Anjali Mehta</h4>
+                            <p>Data Analyst at Deloitte</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 7 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"I was skeptical about online training, but Vitabridge's personalized approach changed my mind. The instructors were always available to clarify doubts, and the live project sessions made all the difference."</p>
+                        <div class="testimonial-author">
+                            <h4>Rahul Verma</h4>
+                            <p>Python Developer at Wipro</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 8 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"The career counseling sessions helped me identify my strengths. I transitioned from a technical support role to a cloud engineering position in just 4 months, and I couldn't be happier with my career shift!"</p>
+                        <div class="testimonial-author">
+                            <h4>Neha Gupta</h4>
+                            <p>Cloud Engineer at IBM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 9 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"What I appreciated most was the practical approach. We didn't just learn theory - we worked on real projects that I could showcase in interviews. This practical experience was exactly what employers were looking for."</p>
+                        <div class="testimonial-author">
+                            <h4>Arjun Mehta</h4>
+                            <p>Full Stack Developer at TCS</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 10 -->
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <i class="fas fa-graduation-cap testimonial-icon"></i>
+                        <p>"After 5 years in a stagnant job, Vitabridge helped me upskill and land a 60% salary increase. The placement team's mock interviews were incredibly helpful and gave me the confidence to ace the real ones."</p>
+                        <div class="testimonial-author">
+                            <h4>Sanjay Patel</h4>
+                            <p>IT Manager at HCL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Bridging Potential with Achievement</h3>
+                    <p>Vitabridge IT Solutions is dedicated to transforming IT careers through industry-relevant training programs. We specialize in bridging the gap between academic knowledge and industry requirements.</p>
+                    <p>Our mission is to empower fresh graduates and working professionals with cutting-edge skills in Python, Java, Cloud Computing, DevOps, and Data Science through expert-led training and comprehensive placement support.</p>
+                    <p>With flexible learning options and a commitment to excellence, we help you accelerate your career in the rapidly evolving tech industry.</p>
+                </div>
+                <div class="about-image">
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <h4>Python</h4>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fab fa-java"></i>
+                            </div>
+                            <h4>Java</h4>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h4>Cloud</h4>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h4>DevOps</h4>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Data Science</h4>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h4>Placement</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <a href="mailto:savita@vitabridgeitsolutions.com">savita@vitabridgeitsolutions.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Phone</h3>
+                            <a href="tel:+919042906675">+91 90429 06675</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Training Hours</h3>
+                            <p>Monday - Saturday: 9:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="mailto:savita@vitabridgeitsolutions.com" class="btn">Connect With Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

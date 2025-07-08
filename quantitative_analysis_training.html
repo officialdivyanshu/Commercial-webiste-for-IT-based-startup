@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Quantitative Analysis Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050510;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Exo 2', sans-serif;
+            overflow-x: hidden;
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(106, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, #050510, #020208);
+            z-index: -2;
+        }
+
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 234, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 234, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .cyber-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            border: 1px solid #00ffea;
+            box-shadow: 
+                0 0 15px #00ffea,
+                0 0 30px rgba(0, 255, 234, 0.2),
+                inset 0 0 10px rgba(0, 255, 234, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 40px;
+            background: rgba(10, 10, 25, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .cyber-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00ffea, #ff00ff, #6a00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        .cyber-subtitle {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #e0e0ff;
+            text-shadow: 0 0 10px rgba(224, 224, 255, 0.5);
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+        }
+
+        .features-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .feature {
+            background: rgba(20, 20, 40, 0.6);
+            border: 1px solid #6a00ff;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(106, 0, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 0 15px #6a00ff,
+                0 0 30px rgba(106, 0, 255, 0.2);
+            border-color: #ff00ff;
+        }
+
+        .feature:hover::before {
+            left: 100%;
+        }
+
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #00ffea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            color: #ff00ff;
+            font-size: 1.6rem;
+        }
+
+        .feature-content {
+            color: #c0c0ff;
+            line-height: 1.6;
+        }
+
+        .tools-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .chart-container {
+            background: rgba(10, 10, 30, 0.7);
+            border: 1px solid #00ffea;
+            border-radius: 8px;
+            padding: 25px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 234, 0.1);
+        }
+
+        .chart-title {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffea;
+            z-index: 2;
+        }
+
+        .chart-canvas {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: rgba(20, 20, 40, 0.6);
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 0 15px #ff00ff,
+                0 0 30px rgba(255, 0, 255, 0.2);
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .tool-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #00ffea;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .cyber-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 18px 50px;
+            background: linear-gradient(45deg, #6a00ff, #ff00ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 15px #ff00ff,
+                0 0 30px rgba(106, 0, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .cyber-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 25px #ff00ff,
+                0 0 50px rgba(106, 0, 255, 0.8);
+            animation: none;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 120%;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(1px);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #00ffea, transparent 70%);
+            top: 10%;
+            left: 5%;
+            animation-duration: 8s;
+        }
+
+        .element-2 {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff00ff, transparent 70%);
+            bottom: 20%;
+            right: 8%;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+
+        .element-3 {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #6a00ff, transparent 70%);
+            top: 40%;
+            right: 15%;
+            animation-duration: 7s;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(15px); }
+            50% { transform: translateY(10px) translateX(-10px); }
+            75% { transform: translateY(-15px) translateX(-15px); }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px #00ffea, 0 0 20px #6a00ff; }
+            50% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #6a00ff; }
+            100% { text-shadow: 0 0 10px #00ffea, 0 0 40px #ff00ff; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px #ff00ff, 0 0 30px rgba(106, 0, 255, 0.5); }
+            50% { box-shadow: 0 0 25px #ff00ff, 0 0 50px rgba(106, 0, 255, 0.8); }
+            100% { box-shadow: 0 0 15px #ff00ff, 0 0 30px rgba(106, 0, 255, 0.5); }
+        }
+
+        @media (max-width: 900px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cyber-title {
+                font-size: 3.2rem;
+            }
+            
+            .cyber-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cyber-container {
+                padding: 20px;
+            }
+            
+            .cyber-title {
+                font-size: 2.5rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    
+    <div class="floating-element element-1"></div>
+    <div class="floating-element element-2"></div>
+    <div class="floating-element element-3"></div>
+    
+    <div class="cyber-container">
+        <div class="cyber-header">
+            <h1 class="cyber-title">Predict. Quantify. Conquer.</h1>
+            <p class="cyber-subtitle">
+                In the neon-lit data arenas of tomorrow, numbers are your weapons. Master probability, statistics, and predictive modeling to turn raw data into high-stakes victories. Harness the power of Python, R, and MATLAB to build unbreakable quant strategies. Simulate real-world scenarios and emerge as a data gladiator. Ready to code your edge?
+            </p>
+        </div>
+        
+        <div class="content-container">
+            <div class="features-section">
+                <div class="feature">
+                    <h2 class="feature-title">
+                        <span class="feature-icon">📊</span> Probability & Predictive Modeling
+                    </h2>
+                    <p class="feature-content">
+                        Master Bayesian inference, stochastic processes, and machine learning algorithms to transform uncertainty into actionable intelligence. Build predictive models that anticipate market movements before they happen.
+                    </p>
+                </div>
+                
+                <div class="feature">
+                    <h2 class="feature-title">
+                        <span class="feature-icon">⚠️</span> Risk Assessment & Decision-Making
+                    </h2>
+                    <p class="feature-content">
+                        Quantify volatility, calculate value at risk (VaR), and optimize portfolios using Monte Carlo simulations. Make data-driven decisions in high-stakes environments where milliseconds matter.
+                    </p>
+                </div>
+                
+                <div class="feature">
+                    <h2 class="feature-title">
+                        <span class="feature-icon">💹</span> Quant Strategies for Finance & Business
+                    </h2>
+                    <p class="feature-content">
+                        Develop algorithmic trading systems, pricing models, and economic forecasts. Implement statistical arbitrage, high-frequency trading, and portfolio optimization techniques used by top financial institutions.
+                    </p>
+                </div>
+                
+                <div class="feature">
+                    <h2 class="feature-title">
+                        <span class="feature-icon">🎮</span> Real-World Case Simulations
+                    </h2>
+                    <p class="feature-content">
+                        Battle-test your skills in our cyber trading arena. From predicting cryptocurrency crashes to optimizing supply chain logistics under pressure, our simulations prepare you for the data wars of 2045.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="tools-section">
+                <div class="chart-container">
+                    <h3 class="chart-title">ANALYTICAL MASTERY PATH</h3>
+                    <canvas id="radarChart" class="chart-canvas"></canvas>
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🐍</div>
+                        <h3 class="tool-name">Python</h3>
+                        <p>NumPy, Pandas, SciPy, Scikit-learn</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">R</div>
+                        <h3 class="tool-name">R</h3>
+                        <p>Tidyverse, Shiny, ggplot2, caret</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📈</div>
+                        <h3 class="tool-name">Excel</h3>
+                        <p>Advanced modeling, Power Query, VBA</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">Σ</div>
+                        <h3 class="tool-name">MATLAB</h3>
+                        <p>Financial Toolbox, Optimization, Simulink</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <button class="cyber-btn">Start Quant Journey</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the radar chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            // Create the radar chart
+            const radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Probability', 'Statistics', 'Modeling', 'Risk', 'Coding', 'Finance'],
+                    datasets: [{
+                        label: 'Skill Mastery',
+                        data: [90, 85, 95, 80, 75, 85],
+                        backgroundColor: 'rgba(0, 255, 234, 0.2)',
+                        borderColor: '#00ffea',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ff00ff',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 6,
+                        pointRadius: 4,
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            grid: {
+                                color: 'rgba(0, 255, 234, 0.2)'
+                            },
+                            angleLines: {
+                                color: 'rgba(0, 255, 234, 0.2)'
+                            },
+                            pointLabels: {
+                                color: '#e0e0ff',
+                                font: {
+                                    family: "'Exo 2', sans-serif",
+                                    size: 12
+                                }
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                color: 'rgba(0, 255, 234, 0.5)',
+                                stepSize: 20
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    elements: {
+                        line: {
+                            tension: 0.3
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    },
+                    maintainAspectRatio: false
+                }
+            });
+            
+            // Add event listeners to floating elements
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    el.style.filter = 'blur(0px) brightness(1.5)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    el.style.filter = 'blur(1px)';
+                });
+            });
+            
+            // Button hover effect
+            const cyberBtn = document.querySelector('.cyber-btn');
+            cyberBtn.addEventListener('mouseenter', () => {
+                cyberBtn.style.background = 'linear-gradient(45deg, #ff00ff, #6a00ff)';
+            });
+            cyberBtn.addEventListener('mouseleave', () => {
+                cyberBtn.style.background = 'linear-gradient(45deg, #6a00ff, #ff00ff)';
+            });
+        });
+    </script>
+</body>
+</html>

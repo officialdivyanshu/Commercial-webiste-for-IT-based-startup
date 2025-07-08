@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Data Analysis Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f1120 100%);
+            color: #e0e0ff;
+            font-family: 'Exo 2', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .cyberpunk-container {
+            background: rgba(10, 10, 25, 0.9);
+            border: 2px solid rgba(0, 195, 255, 0.4);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 195, 255, 0.3),
+                        0 0 60px rgba(98, 0, 255, 0.2),
+                        inset 0 0 20px rgba(98, 0, 255, 0.1);
+            max-width: 1200px;
+            width: 100%;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 195, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 195, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .cyberpunk-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, #00c3ff, #6200ff, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 195, 255, 0.5),
+                         0 0 25px rgba(98, 0, 255, 0.5),
+                         0 0 35px rgba(0, 255, 204, 0.5);
+            letter-spacing: 3px;
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+        
+        .cyberpunk-subtitle {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #a0a0ff;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+        }
+        
+        .cyberpunk-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-card {
+            background: rgba(15, 15, 40, 0.7);
+            border: 1px solid rgba(98, 0, 255, 0.4);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 25px rgba(98, 0, 255, 0.5),
+                        0 0 45px rgba(0, 195, 255, 0.3);
+            border-color: rgba(0, 255, 204, 0.6);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00c3ff, #6200ff, #00ffcc);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #00c3ff, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 195, 255, 0.4);
+            position: relative;
+        }
+        
+        .feature-icon.glitch::before,
+        .feature-icon.glitch::after {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.7;
+        }
+        
+        .feature-icon.glitch::before {
+            color: #6200ff;
+            z-index: -1;
+            transform: translate(3px, -3px);
+        }
+        
+        .feature-icon.glitch::after {
+            color: #00c3ff;
+            z-index: -2;
+            transform: translate(-3px, 3px);
+        }
+        
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: #00ffcc;
+            text-shadow: 0 0 12px rgba(0, 255, 204, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .feature-description {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #c0c0ff;
+        }
+        
+        .cyberpunk-btn-container {
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-btn {
+            background: linear-gradient(135deg, #00c3ff, #6200ff);
+            color: #fff;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 60px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.6),
+                        0 0 40px rgba(98, 0, 255, 0.4);
+        }
+        
+        .cyberpunk-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(0, 195, 255, 0.8),
+                        0 0 60px rgba(98, 0, 255, 0.6);
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #00c3ff, #6200ff, #00ffcc);
+        }
+        
+        .cyberpunk-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 25px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(25deg);
+            transition: all 0.8s;
+        }
+        
+        .cyberpunk-btn:hover::before {
+            left: 120%;
+        }
+        
+        .data-stream {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .stream-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00c3ff, transparent);
+            animation: streamFlow 4s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes streamFlow {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .data-visualization {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 250px;
+            height: 150px;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .graph-line {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        
+        .graph-bar {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            background: #6200ff;
+            box-shadow: 0 0 8px #6200ff;
+            animation: graphGrow 1.5s infinite alternate;
+        }
+        
+        @keyframes graphGrow {
+            0% {
+                height: 20%;
+            }
+            100% {
+                height: 100%;
+            }
+        }
+        
+        /* Glitch animation for title */
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: 0 0 15px rgba(0, 195, 255, 0.5),
+                             0 0 25px rgba(98, 0, 255, 0.5),
+                             0 0 35px rgba(0, 255, 204, 0.5);
+                transform: translate(0);
+            }
+            25% {
+                text-shadow: 0 0 15px rgba(0, 255, 204, 0.5),
+                             0 0 25px rgba(0, 195, 255, 0.5),
+                             0 0 35px rgba(98, 0, 255, 0.5);
+                transform: translate(-3px, 3px);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(98, 0, 255, 0.5),
+                             0 0 25px rgba(0, 255, 204, 0.5),
+                             0 0 35px rgba(0, 195, 255, 0.5);
+                transform: translate(3px, -3px);
+            }
+            75% {
+                text-shadow: 0 0 15px rgba(0, 255, 204, 0.5),
+                             0 0 25px rgba(98, 0, 255, 0.5),
+                             0 0 35px rgba(0, 195, 255, 0.5);
+                transform: translate(-2px, 2px);
+            }
+        }
+        
+        .data-point {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cyberpunk-title {
+                font-size: 2.8rem;
+            }
+            
+            .cyberpunk-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .feature-card {
+                padding: 25px;
+            }
+            
+            .cyberpunk-btn {
+                padding: 18px 40px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cyberpunk-title {
+                font-size: 2.2rem;
+            }
+            
+            .feature-title {
+                font-size: 1.5rem;
+            }
+            
+            .feature-description {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyberpunk-container">
+        <!-- Grid overlay -->
+        <div class="grid-overlay"></div>
+        
+        <!-- Data stream effects -->
+        <div class="data-stream" id="data-stream"></div>
+        
+        <!-- Data visualization -->
+        <div class="data-visualization" id="data-visualization"></div>
+        
+        <!-- Header section -->
+        <div class="cyberpunk-header">
+            <h1 class="cyberpunk-title">See the Pattern. Own the Game.</h1>
+            <p class="cyberpunk-subtitle">
+                In the neon-lit corridors of the digital future, data is the new currency. Our Data Analysis Course transforms raw numbers into strategic weapons. Become the architect of insights that shape markets and redefine industries. Decode reality. Predict outcomes. Dominate the data-driven world.
+            </p>
+        </div>
+        
+        <!-- Feature grid -->
+        <div class="cyberpunk-content">
+            <!-- Exploratory data analysis -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="feature-title">Exploratory Data Analysis</h3>
+                <p class="feature-description">
+                    Master techniques to uncover hidden patterns, detect anomalies, and extract meaningful insights from complex datasets. Transform chaos into clarity.
+                </p>
+            </div>
+            
+            <!-- Statistical modeling -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3 class="feature-title">Statistical Modeling</h3>
+                <p class="feature-description">
+                    Build predictive models that identify trends and forecast outcomes with precision. Become the oracle of your organization.
+                </p>
+            </div>
+            
+            <!-- Tools -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 class="feature-title">Industry-Standard Tools</h3>
+                <p class="feature-description">
+                    Excel at Excel, harness Python's Pandas, and master Power BI to transform, analyze, and visualize data with professional-grade tools.
+                </p>
+            </div>
+            
+            <!-- Real-world use cases -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 class="feature-title">Real-World Business Cases</h3>
+                <p class="feature-description">
+                    Tackle actual industry challenges from finance, marketing, and operations. Learn to solve problems that move business needles.
+                </p>
+            </div>
+            
+            <!-- Insights-to-action -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 class="feature-title">Insights-to-Action Workflows</h3>
+                <p class="feature-description">
+                    Bridge the gap between analysis and implementation. Transform insights into strategic actions that drive measurable business outcomes.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Button container -->
+        <div class="cyberpunk-btn-container">
+            <button class="cyberpunk-btn">Analyze the Future</button>
+        </div>
+    </div>
+
+    <script>
+        // Create data stream effects
+        function createDataStream() {
+            const streamContainer = document.getElementById('data-stream');
+            const streamCount = 20;
+            
+            for (let i = 0; i < streamCount; i++) {
+                const streamLine = document.createElement('div');
+                streamLine.classList.add('stream-line');
+                
+                // Random properties
+                const topPos = Math.random() * 100;
+                const width = 20 + Math.random() * 80;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 4;
+                const hue = Math.random() > 0.5 ? 190 : 270; // Teal or purple
+                
+                streamLine.style.top = `${topPos}%`;
+                streamLine.style.width = `${width}%`;
+                streamLine.style.animationDelay = `-${delay}s`;
+                streamLine.style.animationDuration = `${duration}s`;
+                streamLine.style.background = `linear-gradient(90deg, transparent, hsl(${hue}, 100%, 60%), transparent)`;
+                
+                streamContainer.appendChild(streamLine);
+            }
+        }
+        
+        // Create data visualization
+        function createDataVisualization() {
+            const visContainer = document.getElementById('data-visualization');
+            const barCount = 8;
+            const barSpacing = 180 / barCount;
+            const pointCount = 30;
+            
+            // Create graph line
+            const graphLine = document.createElement('div');
+            graphLine.classList.add('graph-line');
+            visContainer.appendChild(graphLine);
+            
+            // Create bars
+            for (let i = 0; i < barCount; i++) {
+                const bar = document.createElement('div');
+                bar.classList.add('graph-bar');
+                
+                // Random properties
+                const leftPos = 10 + (i * barSpacing);
+                const delay = Math.random() * 1.5;
+                const duration = 1 + Math.random() * 1.5;
+                const height = 30 + Math.random() * 120;
+                
+                bar.style.left = `${leftPos}px`;
+                bar.style.animationDelay = `-${delay}s`;
+                bar.style.animationDuration = `${duration}s`;
+                bar.style.height = `${height}px`;
+                
+                visContainer.appendChild(bar);
+            }
+            
+            // Create data points
+            for (let i = 0; i < pointCount; i++) {
+                const point = document.createElement('div');
+                point.classList.add('data-point');
+                
+                // Random properties
+                const leftPos = Math.random() * 100;
+                const topPos = 10 + Math.random() * 140;
+                const delay = Math.random() * 2;
+                const duration = 0.5 + Math.random() * 1;
+                const size = 4 + Math.random() * 6;
+                
+                point.style.left = `${leftPos}%`;
+                point.style.top = `${topPos}px`;
+                point.style.animationDelay = `-${delay}s`;
+                point.style.animationDuration = `${duration}s`;
+                point.style.width = `${size}px`;
+                point.style.height = `${size}px`;
+                
+                visContainer.appendChild(point);
+            }
+        }
+        
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createDataStream();
+            createDataVisualization();
+            
+            // Add glitch effects on hover to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.classList.add('glitch-active');
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.classList.remove('glitch-active');
+                });
+            });
+            
+            // Add pulse effect to button on hover
+            const cyberpunkBtn = document.querySelector('.cyberpunk-btn');
+            cyberpunkBtn.addEventListener('mouseenter', () => {
+                cyberpunkBtn.style.animation = 'pulse 0.5s infinite alternate';
+            });
+            
+            cyberpunkBtn.addEventListener('mouseleave', () => {
+                cyberpunkBtn.style.animation = '';
+            });
+        });
+    </script>
+</body>
+</html>
