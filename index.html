@@ -768,6 +768,89 @@
         .linkedin:hover { background: #0077B5; }
         .whatsapp:hover { background: #25D366; }
         .facebook:hover { background: #3b5998; }
+
+        /* Typing indicator animation */
+        .typing {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .typing-dots {
+            display: flex;
+            padding: 5px;
+        }
+
+        .typing-dots div {
+            width: 8px;
+            height: 8px;
+            background-color: #0ff; /* Neon cyan */
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 2px;
+            animation: typing-dots 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dots div:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dots div:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing-dots {
+            0%, 80%, 100% {
+                transform: scale(0.6);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Chatbot Button */
+        /* Removed */
+
+        /* Chatbot Modal */
+        /* Removed */
+
+        /* Coming Soon Message */
+        .coming-soon-message {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #0ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            box-shadow: 0 0 15px #0ff, inset 0 0 10px #0ff;
+            z-index: 1001;
+            font-family: 'Courier New', monospace;
+            max-width: 250px;
+        }
+        
+        .message-content {
+            color: #0ff;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #0ff;
+            animation: pulse-text 2s infinite;
+        }
+        
+        .message-sub {
+            color: #f0f;
+            font-size: 12px;
+            margin-top: 5px;
+            text-shadow: 0 0 3px #f0f;
+        }
+        
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; }
+        }
     </style>
 </head>
 <body>
@@ -777,16 +860,53 @@
 
     <!-- Floating Social Media Buttons -->
     <div class="floating-social">
-        <a href="https://www.linkedin.com/company/vitabridgeitsolutions" target="_blank" class="social-btn linkedin">
+        <a href="https://www.linkedin.com/company/vitabridgeitsolutions/" target="_blank" class="social-btn linkedin">
             <i class="fab fa-linkedin-in"></i>
         </a>
-        <a href="https://wa.me/919042906675" target="_blank" class="social-btn whatsapp">
-            <i class="fab fa-whatsapp"></i>
+        <a href="https://www.instagram.com/vitabridgeitsolutions/" target="_blank" class="social-btn instagram">
+            <i class="fab fa-instagram"></i>
         </a>
         <a href="https://www.facebook.com/vitabridgeitsolutions" target="_blank" class="social-btn facebook">
             <i class="fab fa-facebook-f"></i>
         </a>
     </div>
+
+    <!-- Enhanced Robot Placeholder -->
+    <button id="robot-placeholder" style="position:fixed; bottom:80px; right:20px; width:70px; height:70px; border-radius:50%; background: linear-gradient(135deg, #007bff, #0069d9); color:white; border:none; z-index:1000; cursor:pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2), 0 0 20px rgba(0,123,255,0.5); font-size: 2rem; display: flex; justify-content: center; align-items: center; transition: transform 0.3s, box-shadow 0.3s; animation: pulse 2s infinite;">🤖</button>
+
+    <style>
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0,123,255,0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0,123,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(0,123,255,0); }
+        }
+        #robot-placeholder:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3), 0 0 25px rgba(0,123,255,0.7);
+        }
+    </style>
+
+    <!-- Chatbot Coming Soon Notification -->
+    <div id="comingSoonMessage" class="coming-soon-message">
+        <div class="message-content">CHATBOT IS COMING SOON!</div>
+        <div class="message-sub">Stay tuned for our AI-powered assistant</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const robotBtn = document.getElementById('robot-placeholder');
+            const comingSoonMessage = document.getElementById('comingSoonMessage');
+            
+            if (robotBtn && comingSoonMessage) {
+                robotBtn.addEventListener('click', function() {
+                    comingSoonMessage.style.display = 'block';
+                    setTimeout(() => {
+                        comingSoonMessage.style.display = 'none';
+                    }, 3000);
+                });
+            }
+        });
+    </script>
 
     <!-- Navbar -->
     <nav class="navbar">
@@ -797,8 +917,8 @@
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Our Services</a></li>
                 <li><a href="#placement">Job & Placement Support</a></li>
+                <li><a href="#services">Our Services</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="hamburger">
@@ -812,8 +932,62 @@
         <div class="container hero-content">
             <h1>Bridge Your <span>IT Skills</span> with Vitabridge</h1>
             <div class="hero-btns">
-                <a href="#services" class="btn btn-primary">Explore Our Expertise</a>
+                <a href="#placement" class="btn btn-primary">Explore Our Expertise</a>
                 <a href="#contact" class="btn">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job and Placement Support Section -->
+    <section id="placement" class="placement-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Job & Placement Support</h2>
+                <p>Comprehensive career services to launch your IT career</p>
+            </div>
+            <div class="placement-container">
+                <div class="placement-content">
+                    <h3>Accelerate Your Career</h3>
+                    <p>Vitabridge offers end-to-end placement support including resume building, mock interviews, and direct connections with our hiring partners.</p>
+                    <ul class="placement-features">
+                        <li><i class="fas fa-check-circle"></i> Personalized career counseling</li>
+                        <li><i class="fas fa-check-circle"></i> Technical interview preparation</li>
+                        <li><i class="fas fa-check-circle"></i> Access to exclusive job portals</li>
+                        <li><i class="fas fa-check-circle"></i> Industry networking events</li>
+                        <li><i class="fas fa-check-circle"></i> Internship opportunities</li>
+                        <li><i class="fas fa-check-circle"></i> Ongoing career support</li>
+                    </ul>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-value">95%</div>
+                            <div class="stat-label">Placement Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">300+</div>
+                            <div class="stat-label">Hiring Partners</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24hrs</div>
+                            <div class="stat-label">Average Interview Call</div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/8610587617?text=I%27m%20interested%20in%20your%20services" target="_blank" class="whatsapp-link">
+                        <button class="btn btn-primary btn-pulse" style="padding: 15px 35px; font-size: 1.1rem;">Click to Upskill</button>
+                    </a>
+                    
+                    <div class="testimonial">
+                        <p class="testimonial-text">"Vitabridge's placement team connected me with 3 interviews before I even completed my course! Landed my dream job at a Fortune 500 company."</p>
+                        <p class="testimonial-author">- Priya Sharma, Data Scientist</p>
+                    </div>
+                </div>
+                <div class="placement-image">
+                    <!-- Placeholder for an illustration -->
+                    <div class="illustration-placeholder">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -893,58 +1067,6 @@
         </div>
     </section>
 
-    <!-- Job and Placement Support Section -->
-    <section id="placement" class="placement-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Job & Placement Support</h2>
-                <p>Comprehensive career services to launch your IT career</p>
-            </div>
-            <div class="placement-container">
-                <div class="placement-content">
-                    <h3>Accelerate Your Career</h3>
-                    <p>Vitabridge offers end-to-end placement support including resume building, mock interviews, and direct connections with our hiring partners.</p>
-                    <ul class="placement-features">
-                        <li><i class="fas fa-check-circle"></i> Personalized career counseling</li>
-                        <li><i class="fas fa-check-circle"></i> Technical interview preparation</li>
-                        <li><i class="fas fa-check-circle"></i> Access to exclusive job portals</li>
-                        <li><i class="fas fa-check-circle"></i> Industry networking events</li>
-                        <li><i class="fas fa-check-circle"></i> Internship opportunities</li>
-                        <li><i class="fas fa-check-circle"></i> Ongoing career support</li>
-                    </ul>
-                    
-                    <div class="stats-container">
-                        <div class="stat-item">
-                            <div class="stat-value">95%</div>
-                            <div class="stat-label">Placement Rate</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value">300+</div>
-                            <div class="stat-label">Hiring Partners</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value">24hrs</div>
-                            <div class="stat-label">Average Interview Call</div>
-                        </div>
-                    </div>
-                    
-                    <a href="#contact" class="btn btn-pulse" style="font-size: 1.1rem; padding: 12px 25px;">🚀 Launch Your Career Now</a>
-                    
-                    <div class="testimonial">
-                        <p class="testimonial-text">"Vitabridge's placement team connected me with 3 interviews before I even completed my course! Landed my dream job at a Fortune 500 company."</p>
-                        <p class="testimonial-author">- Priya Sharma, Data Scientist</p>
-                    </div>
-                </div>
-                <div class="placement-image">
-                    <!-- Placeholder for an illustration -->
-                    <div class="illustration-placeholder">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Customer Testimonials Section -->
     <section class="testimonials-section">
         <div class="container">
@@ -954,123 +1076,54 @@
             </div>
             
             <div class="testimonials-list">
-                <!-- Testimonial 1 -->
+                <!-- Infosys Testimonials -->
                 <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"Coming from a non-IT background, I was nervous about switching careers. But Vitabridge's Python program gave me both the skills and confidence. Six months after completing the course, I'm working as a software engineer!"</p>
-                        <div class="testimonial-author">
-                            <h4>Rajesh Kumar</h4>
-                            <p>Software Engineer at TechMahindra</p>
-                        </div>
+                    <div class="testimonial-text">
+                        <p>
+                            Vitabridge's courses transformed my career. The hands-on projects and expert guidance helped me land a Senior Developer role at Infosys.
+                        </p>
+                        <h3>Rohan Sharma</h3>
+                        <h4>Senior Developer at Infosys</h4>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">
+                        <p>
+                            The data analysis course provided practical skills that I use daily at Infosys. The instructors are industry veterans who know exactly what employers look for.
+                        </p>
+                        <h3>Priya Patel</h3>
+                        <h4>Data Analyst at Infosys</h4>
                     </div>
                 </div>
                 
-                <!-- Testimonial 2 -->
+                <!-- TCS Testimonials -->
                 <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"I was amazed by how personalized the placement support was. They didn't just send my resume out - they helped me identify companies that matched my skills and career goals. Getting three offers before graduation was beyond my expectations!"</p>
-                        <div class="testimonial-author">
-                            <h4>Priya Sharma</h4>
-                            <p>Data Scientist at Google</p>
-                        </div>
+                    <div class="testimonial-text">
+                        <p>
+                            Vitabridge's software engineering program gave me the confidence to contribute immediately at TCS. The interview preparation was spot-on!
+                        </p>
+                        <h3>Anjali Mehta</h3>
+                        <h4>Software Engineer at TCS</h4>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">
+                        <p>
+                            The DevOps course at Vitabridge taught me tools and practices that I implemented at TCS, reducing our deployment times by 60%.
+                        </p>
+                        <h3>Arjun Kapoor</h3>
+                        <h4>DevOps Engineer at TCS</h4>
                     </div>
                 </div>
                 
-                <!-- Testimonial 3 -->
+                <!-- Wipro Testimonial -->
                 <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"The DevOps program was challenging but worth every minute. What I loved most was working on actual AWS infrastructure. When I started my job, I felt prepared because I'd already done similar work during training."</p>
-                        <div class="testimonial-author">
-                            <h4>Amit Patel</h4>
-                            <p>DevOps Engineer at Amazon</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 4 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"As a Java developer with 3 years experience, I needed to upskill to advance. Vitabridge's advanced Java modules covered exactly what the industry is using now. My promotion to senior developer came just 2 months after completing the course!"</p>
-                        <div class="testimonial-author">
-                            <h4>Sneha Reddy</h4>
-                            <p>Senior Java Developer at Infosys</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 5 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"The salary negotiation workshop was a game-changer! I learned how to confidently discuss compensation. Combined with my new Azure skills, I doubled my salary - something I wouldn't have dreamed possible a year ago."</p>
-                        <div class="testimonial-author">
-                            <h4>Vikram Singh</h4>
-                            <p>Cloud Architect at Microsoft</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 6 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"What set Vitabridge apart for me was the post-placement support. Even after I got my data analyst role, my mentor checked in monthly for six months. That ongoing guidance helped me navigate my new workplace successfully."</p>
-                        <div class="testimonial-author">
-                            <h4>Anjali Mehta</h4>
-                            <p>Data Analyst at Deloitte</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 7 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"I was skeptical about online training, but Vitabridge's personalized approach changed my mind. The instructors were always available to clarify doubts, and the live project sessions made all the difference."</p>
-                        <div class="testimonial-author">
-                            <h4>Rahul Verma</h4>
-                            <p>Python Developer at Wipro</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 8 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"The career counseling sessions helped me identify my strengths. I transitioned from a technical support role to a cloud engineering position in just 4 months, and I couldn't be happier with my career shift!"</p>
-                        <div class="testimonial-author">
-                            <h4>Neha Gupta</h4>
-                            <p>Cloud Engineer at IBM</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 9 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"What I appreciated most was the practical approach. We didn't just learn theory - we worked on real projects that I could showcase in interviews. This practical experience was exactly what employers were looking for."</p>
-                        <div class="testimonial-author">
-                            <h4>Arjun Mehta</h4>
-                            <p>Full Stack Developer at TCS</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Testimonial 10 -->
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <i class="fas fa-graduation-cap testimonial-icon"></i>
-                        <p>"After 5 years in a stagnant job, Vitabridge helped me upskill and land a 60% salary increase. The placement team's mock interviews were incredibly helpful and gave me the confidence to ace the real ones."</p>
-                        <div class="testimonial-author">
-                            <h4>Sanjay Patel</h4>
-                            <p>IT Manager at HCL</p>
-                        </div>
+                    <div class="testimonial-text">
+                        <p>
+                            The full-stack program at Vitabridge gave me the versatility to handle both client and server work at Wipro. The capstone project was a highlight of my learning journey.
+                        </p>
+                        <h3>Rajiv Malhotra</h3>
+                        <h4>Full Stack Developer at Wipro</h4>
                     </div>
                 </div>
             </div>
@@ -1148,7 +1201,7 @@
                         </div>
                         <div class="contact-text">
                             <h3>Email</h3>
-                            <a href="mailto:savita@vitabridgeitsolutions.com">savita@vitabridgeitsolutions.com</a>
+                            <a href="mailto:navita.vbit@gmail.com">navita.vbit@gmail.com</a>
                         </div>
                     </div>
                     <div class="contact-card">
@@ -1171,10 +1224,31 @@
                     </div>
                 </div>
                 <div style="text-align: center; margin-top: 40px;">
-                    <a href="mailto:savita@vitabridgeitsolutions.com" class="btn">Connect With Us</a>
+                    <a href="mailto:navita.vbit@gmail.com" class="btn">Connect With Us</a>
                 </div>
             </div>
         </div>
     </section>
+    <footer>
+        <div class="container">
+            <!-- Removed duplicate contact section -->
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const robotBtn = document.getElementById('robot-placeholder');
+            const comingSoonMessage = document.getElementById('comingSoonMessage');
+            
+            // Hide message initially
+            comingSoonMessage.style.display = 'none';
+            
+            robotBtn.addEventListener('click', function() {
+                comingSoonMessage.style.display = 'block';
+                setTimeout(() => {
+                    comingSoonMessage.style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
 </body>
 </html>
