@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Data Science Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a14 0%, #12122e 100%);
+            color: #e0e0ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        /* Cyberpunk container */
+        .cyberpunk-container {
+            background: rgba(10, 10, 20, 0.8);
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2),
+                        0 0 40px rgba(0, 243, 255, 0.1),
+                        inset 0 0 15px rgba(0, 243, 255, 0.1);
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Grid overlay */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Header styles */
+        .cyberpunk-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00f3ff, #b967ff, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.4),
+                         0 0 20px rgba(185, 103, 255, 0.4),
+                         0 0 30px rgba(0, 255, 204, 0.4);
+            letter-spacing: 2px;
+        }
+        
+        .cyberpunk-subtitle {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #a0a0ff;
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
+        }
+        
+        /* Content grid */
+        .cyberpunk-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Feature cards */
+        .feature-card {
+            background: rgba(15, 15, 35, 0.7);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4),
+                        0 0 40px rgba(185, 103, 255, 0.2);
+            border-color: rgba(0, 255, 204, 0.5);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00f3ff, #b967ff, #00ffcc);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00f3ff, #b967ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+        }
+        
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #c0c0ff;
+        }
+        
+        /* Glowing button */
+        .cyberpunk-btn-container {
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-btn {
+            background: linear-gradient(135deg, #00a6ff, #b967ff);
+            color: #fff;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(0, 166, 255, 0.5),
+                        0 0 30px rgba(185, 103, 255, 0.3);
+        }
+        
+        .cyberpunk-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 166, 255, 0.8),
+                        0 0 40px rgba(185, 103, 255, 0.5);
+            letter-spacing: 3px;
+        }
+        
+        .cyberpunk-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(25deg);
+            transition: all 0.8s;
+        }
+        
+        .cyberpunk-btn:hover::before {
+            left: 120%;
+        }
+        
+        /* Data stream animation */
+        .data-stream {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        .stream-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            animation: streamFlow 4s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes streamFlow {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* Graph animation */
+        .graph-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 100px;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .graph-line {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        
+        .graph-bar {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            background: #b967ff;
+            box-shadow: 0 0 8px #b967ff;
+            animation: graphGrow 1.5s infinite alternate;
+        }
+        
+        @keyframes graphGrow {
+            0% {
+                height: 20%;
+            }
+            100% {
+                height: 100%;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cyberpunk-title {
+                font-size: 2.5rem;
+            }
+            
+            .cyberpunk-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+            
+            .cyberpunk-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cyberpunk-container">
+        <!-- Grid overlay -->
+        <div class="grid-overlay"></div>
+        
+        <!-- Data stream effects -->
+        <div class="data-stream" id="data-stream"></div>
+        
+        <!-- Animated graph -->
+        <div class="graph-container" id="graph-container"></div>
+        
+        <!-- Header section -->
+        <div class="cyberpunk-header">
+            <h1 class="cyberpunk-title">Decode Reality with Data Science</h1>
+            <p class="cyberpunk-subtitle">
+                In a world drowning in information, data science is your lifeline. Master the tools to extract meaning from chaos, predict future trends, and unlock insights that shape the future. Become the architect of tomorrow.
+            </p>
+        </div>
+        
+        <!-- Feature grid -->
+        <div class="cyberpunk-content">
+            <!-- Python for data analytics -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fab fa-python"></i>
+                </div>
+                <h3 class="feature-title">Python for Data Analytics</h3>
+                <p class="feature-description">
+                    Master the universal language of data. Learn Python from the ground up with a focus on data manipulation, cleaning, and transformation techniques used by industry professionals.
+                </p>
+            </div>
+            
+            <!-- Pandas, NumPy, Matplotlib -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3 class="feature-title">Pandas, NumPy, Matplotlib</h3>
+                <p class="feature-description">
+                    Harness the power trio of Python data science. Manipulate massive datasets with Pandas, perform complex calculations with NumPy, and create stunning visualizations with Matplotlib.
+                </p>
+            </div>
+            
+            <!-- Machine learning with scikit-learn -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="feature-title">Machine Learning with Scikit-learn</h3>
+                <p class="feature-description">
+                    Build intelligent systems that learn from data. Implement classification, regression, clustering algorithms, and learn to evaluate model performance for real-world applications.
+                </p>
+            </div>
+            
+            <!-- Data visualization & storytelling -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">Data Visualization & Storytelling</h3>
+                <p class="feature-description">
+                    Transform raw data into compelling narratives. Master visualization tools and techniques to communicate complex insights effectively to any audience.
+                </p>
+            </div>
+            
+            <!-- Real-world case studies -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3 class="feature-title">Real-World Case Studies</h3>
+                <p class="feature-description">
+                    Tackle actual industry challenges. From predicting market trends to optimizing operations, apply your skills to solve problems faced by leading tech companies.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Button container -->
+        <div class="cyberpunk-btn-container">
+            <button class="cyberpunk-btn">Join the Revolution</button>
+        </div>
+    </div>
+
+    <script>
+        // Create data stream effects
+        function createDataStream() {
+            const streamContainer = document.getElementById('data-stream');
+            const streamCount = 15;
+            
+            for (let i = 0; i < streamCount; i++) {
+                const streamLine = document.createElement('div');
+                streamLine.classList.add('stream-line');
+                
+                // Random properties
+                const topPos = Math.random() * 100;
+                const width = 30 + Math.random() * 70;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 4;
+                
+                streamLine.style.top = `${topPos}%`;
+                streamLine.style.width = `${width}%`;
+                streamLine.style.animationDelay = `-${delay}s`;
+                streamLine.style.animationDuration = `${duration}s`;
+                
+                streamContainer.appendChild(streamLine);
+            }
+        }
+        
+        // Create animated graph
+        function createAnimatedGraph() {
+            const graphContainer = document.getElementById('graph-container');
+            const barCount = 8;
+            const barSpacing = 180 / barCount;
+            
+            // Create graph line
+            const graphLine = document.createElement('div');
+            graphLine.classList.add('graph-line');
+            graphContainer.appendChild(graphLine);
+            
+            // Create bars
+            for (let i = 0; i < barCount; i++) {
+                const bar = document.createElement('div');
+                bar.classList.add('graph-bar');
+                
+                // Random properties
+                const leftPos = 10 + (i * barSpacing);
+                const delay = Math.random() * 1.5;
+                const duration = 1 + Math.random() * 1.5;
+                
+                bar.style.left = `${leftPos}px`;
+                bar.style.animationDelay = `-${delay}s`;
+                bar.style.animationDuration = `${duration}s`;
+                
+                graphContainer.appendChild(bar);
+            }
+        }
+        
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createDataStream();
+            createAnimatedGraph();
+            
+            // Add hover effects to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.style.textShadow = '0 0 15px rgba(0, 243, 255, 0.8)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.style.textShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

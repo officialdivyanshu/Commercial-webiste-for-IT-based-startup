@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Python Academy | Hack the Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/9d8c06e8c1.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-cyan: #0ff0fc;
+            --neon-pink: #ff44cc;
+            --dark-bg: #0a0a14;
+            --card-bg: rgba(20, 20, 40, 0.7);
+            --grid-line: rgba(11, 188, 201, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(188, 19, 254, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(15, 240, 252, 0.1) 0%, transparent 20%),
+                linear-gradient(135deg, var(--dark-bg) 0%, #0d0d1a 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(180deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .cyber-container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+        }
+        
+        .cyber-container::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent, 
+                rgba(188, 19, 254, 0.4), 
+                transparent 30%
+            );
+            animation: rotate 8s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            position: relative;
+            color: #fff;
+            letter-spacing: 3px;
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-purple),
+                0 0 80px var(--neon-purple);
+            animation: glitch-anim 2s infinite;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 3px;
+            text-shadow: 
+                -2px 0 rgba(255, 0, 0, 0.7),
+                2px 0 rgba(0, 255, 0, 0.7);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -3px;
+            text-shadow: 
+                -2px 0 rgba(0, 0, 255, 0.7),
+                2px 0 rgba(255, 0, 255, 0.7);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(73px, 9999px, 99px, 0); }
+        }
+        
+        .sub-heading {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(15, 240, 252, 0.5);
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 8px rgba(15, 240, 252, 0.5); }
+            50% { text-shadow: 0 0 15px rgba(15, 240, 252, 0.8), 0 0 25px rgba(15, 240, 252, 0.6); }
+            100% { text-shadow: 0 0 8px rgba(15, 240, 252, 0.5); }
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cyber-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 10px 25px rgba(188, 19, 254, 0.3),
+                0 0 30px rgba(15, 240, 252, 0.2);
+            border-color: rgba(15, 240, 252, 0.5);
+        }
+        
+        .cyber-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.7);
+        }
+        
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .card-desc {
+            color: #a0a0c0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .btn-container {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyber-btn {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            color: #000;
+            border: none;
+            padding: 18px 45px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 15px var(--neon-purple),
+                0 0 30px var(--neon-cyan);
+            animation: pulse-btn 2s infinite;
+        }
+        
+        .cyber-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 25px var(--neon-purple),
+                0 0 45px var(--neon-cyan);
+            animation: none;
+        }
+        
+        .cyber-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-cyan); }
+            50% { box-shadow: 0 0 25px var(--neon-purple), 0 0 45px var(--neon-cyan); }
+            100% { box-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-cyan); }
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(transparent, rgba(15, 240, 252, 0.3), transparent);
+            animation: scan 4s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes scan {
+            0% { top: -10px; }
+            100% { top: 100%; }
+        }
+        
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 3rem;
+            }
+            
+            .sub-heading {
+                font-size: 1.2rem;
+            }
+            
+            .cyber-container {
+                padding: 20px;
+            }
+            
+            .cyber-card {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .glitch {
+                font-size: 2.2rem;
+            }
+            
+            .sub-heading {
+                font-size: 1rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+            
+            .card-desc {
+                font-size: 1rem;
+            }
+            
+            .cyber-btn {
+                font-size: 1.1rem;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-container">
+        <div class="scan-line"></div>
+        
+        <div class="header-section">
+            <div class="glitch-wrapper">
+                <h1 class="glitch" data-text="Hack the Future with Python">Hack the Future with Python</h1>
+            </div>
+            <p class="sub-heading">
+                Unleash your coding potential in our intensive Python bootcamp. Master the language that powers the digital frontier and build the skills to shape tomorrow's technology.
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="card-title">Hands-on Python Coding</h3>
+                <p class="card-desc">Dive deep into Python syntax, data structures, and algorithms through practical, real-time coding exercises and challenges.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="card-title">Real-world Projects</h3>
+                <p class="card-desc">Build portfolio-ready applications solving actual industry problems, from data visualization to automation tools.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="card-title">Automation & Scripting</h3>
+                <p class="card-desc">Master the art of automating repetitive tasks and creating powerful scripts to enhance productivity and efficiency.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="card-title">Web Development with Flask</h3>
+                <p class="card-desc">Create dynamic web applications using Flask framework, REST APIs, and database integration for full-stack solutions.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="card-title">Cybersecurity Basics</h3>
+                <p class="card-desc">Learn Python for security applications, including network scanning, penetration testing tools, and vulnerability analysis.</p>
+            </div>
+            
+            <div class="cyber-card">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="card-title">AI & Data Science Foundations</h3>
+                <p class="card-desc">Explore machine learning concepts, data analysis with Pandas, and visualization techniques to extract insights from data.</p>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <button class="cyber-btn">Enroll Now</button>
+        </div>
+    </div>
+    
+    <script>
+        // Add interactive effects to cards on hover
+        document.querySelectorAll('.cyber-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const colors = ['#bc13fe', '#0ff0fc', '#ff44cc'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                card.style.borderColor = randomColor;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(188, 19, 254, 0.3)';
+            });
+        });
+        
+        // Button hover effect enhancement
+        const cyberBtn = document.querySelector('.cyber-btn');
+        cyberBtn.addEventListener('mouseenter', () => {
+            cyberBtn.style.background = 'linear-gradient(45deg, #ff44cc, #0ff0fc)';
+        });
+        
+        cyberBtn.addEventListener('mouseleave', () => {
+            cyberBtn.style.background = 'linear-gradient(45deg, #bc13fe, #0ff0fc)';
+        });
+        
+        // Add glitch effect to button on hover
+        cyberBtn.addEventListener('mouseenter', () => {
+            cyberBtn.classList.add('glitch-effect');
+            setTimeout(() => {
+                cyberBtn.classList.remove('glitch-effect');
+            }, 300);
+        });
+    </script>
+</body>
+</html>

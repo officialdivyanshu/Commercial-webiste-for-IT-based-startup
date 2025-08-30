@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk SQL & NoSQL Mastery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f1120 100%);
+            color: #e0e0ff;
+            font-family: 'Exo 2', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .cyberpunk-container {
+            background: rgba(10, 10, 25, 0.85);
+            border: 2px solid rgba(98, 0, 255, 0.4);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(98, 0, 255, 0.3),
+                        0 0 60px rgba(0, 195, 255, 0.2),
+                        inset 0 0 20px rgba(0, 195, 255, 0.1);
+            max-width: 1200px;
+            width: 100%;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 195, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 195, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .cyberpunk-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, #ff00cc, #6200ff, #00c3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 204, 0.5),
+                         0 0 25px rgba(98, 0, 255, 0.5),
+                         0 0 35px rgba(0, 195, 255, 0.5);
+            letter-spacing: 3px;
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+        
+        .cyberpunk-subtitle {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #a0a0ff;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+        }
+        
+        .cyberpunk-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-card {
+            background: rgba(15, 15, 40, 0.7);
+            border: 1px solid rgba(98, 0, 255, 0.4);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 25px rgba(98, 0, 255, 0.5),
+                        0 0 45px rgba(0, 195, 255, 0.3);
+            border-color: rgba(255, 0, 204, 0.6);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff00cc, #6200ff, #00c3ff);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ff00cc, #00c3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 204, 0.4);
+            position: relative;
+        }
+        
+        .feature-icon.glitch::before,
+        .feature-icon.glitch::after {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.7;
+        }
+        
+        .feature-icon.glitch::before {
+            color: #6200ff;
+            z-index: -1;
+            transform: translate(3px, -3px);
+        }
+        
+        .feature-icon.glitch::after {
+            color: #00c3ff;
+            z-index: -2;
+            transform: translate(-3px, 3px);
+        }
+        
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: #00c3ff;
+            text-shadow: 0 0 12px rgba(0, 195, 255, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .feature-description {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #c0c0ff;
+        }
+        
+        .cyberpunk-btn-container {
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cyberpunk-btn {
+            background: linear-gradient(135deg, #ff00cc, #6200ff);
+            color: #fff;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 60px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.6),
+                        0 0 40px rgba(98, 0, 255, 0.4);
+        }
+        
+        .cyberpunk-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.8),
+                        0 0 60px rgba(98, 0, 255, 0.6);
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ff00cc, #6200ff, #00c3ff);
+        }
+        
+        .cyberpunk-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 25px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(25deg);
+            transition: all 0.8s;
+        }
+        
+        .cyberpunk-btn:hover::before {
+            left: 120%;
+        }
+        
+        .data-stream {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .stream-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff00cc, transparent);
+            animation: streamFlow 4s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes streamFlow {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .database-graphic {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 250px;
+            height: 150px;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        
+        .database-tower {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background: rgba(98, 0, 255, 0.5);
+            border: 2px solid #ff00cc;
+            box-shadow: 0 0 15px #ff00cc;
+            animation: dbPulse 2s infinite alternate;
+        }
+        
+        @keyframes dbPulse {
+            0% {
+                box-shadow: 0 0 15px #ff00cc;
+                background: rgba(98, 0, 255, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 25px #00c3ff;
+                background: rgba(0, 195, 255, 0.6);
+            }
+        }
+        
+        /* Glitch animation for title */
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: 0 0 15px rgba(255, 0, 204, 0.5),
+                             0 0 25px rgba(98, 0, 255, 0.5),
+                             0 0 35px rgba(0, 195, 255, 0.5);
+                transform: translate(0);
+            }
+            25% {
+                text-shadow: 0 0 15px rgba(0, 195, 255, 0.5),
+                             0 0 25px rgba(255, 0, 204, 0.5),
+                             0 0 35px rgba(98, 0, 255, 0.5);
+                transform: translate(-3px, 3px);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(98, 0, 255, 0.5),
+                             0 0 25px rgba(0, 195, 255, 0.5),
+                             0 0 35px rgba(255, 0, 204, 0.5);
+                transform: translate(3px, -3px);
+            }
+            75% {
+                text-shadow: 0 0 15px rgba(0, 195, 255, 0.5),
+                             0 0 25px rgba(98, 0, 255, 0.5),
+                             0 0 35px rgba(255, 0, 204, 0.5);
+                transform: translate(-2px, 2px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cyberpunk-title {
+                font-size: 2.8rem;
+            }
+            
+            .cyberpunk-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .feature-card {
+                padding: 25px;
+            }
+            
+            .cyberpunk-btn {
+                padding: 18px 40px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cyberpunk-title {
+                font-size: 2.2rem;
+            }
+            
+            .feature-title {
+                font-size: 1.5rem;
+            }
+            
+            .feature-description {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyberpunk-container">
+        <!-- Grid overlay -->
+        <div class="grid-overlay"></div>
+        
+        <!-- Data stream effects -->
+        <div class="data-stream" id="data-stream"></div>
+        
+        <!-- Database graphic -->
+        <div class="database-graphic" id="database-graphic"></div>
+        
+        <!-- Header section -->
+        <div class="cyberpunk-header">
+            <h1 class="cyberpunk-title">Control the Dataflow: SQL & NoSQL Mastery</h1>
+            <p class="cyberpunk-subtitle">
+                In the neon-drenched future, data is the lifeblood of civilization. Master the dual forces of SQL and NoSQL to architect the information highways of tomorrow. Become the digital alchemist who transforms raw data into strategic gold. The future belongs to those who command the datastream.
+            </p>
+        </div>
+        
+        <!-- Feature grid -->
+        <div class="cyberpunk-content">
+            <!-- Core SQL -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="feature-title">Core SQL Mastery</h3>
+                <p class="feature-description">
+                    Command relational databases with precision. Master joins, indexes, complex queries, and transaction control to extract insights from structured data.
+                </p>
+            </div>
+            
+            <!-- PostgreSQL & MySQL -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 class="feature-title">PostgreSQL & MySQL</h3>
+                <p class="feature-description">
+                    Deploy and manage industry-standard RDBMS. Learn practical implementation, administration, and optimization of enterprise-grade SQL databases.
+                </p>
+            </div>
+            
+            <!-- NoSQL Systems -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="feature-title">NoSQL Systems</h3>
+                <p class="feature-description">
+                    Harness the power of MongoDB and Cassandra. Master document, key-value, wide-column, and graph databases for modern, scalable applications.
+                </p>
+            </div>
+            
+            <!-- Data Modeling -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 class="feature-title">Data Modeling & Processing</h3>
+                <p class="feature-description">
+                    Architect efficient data structures and pipelines. Design schemas for both SQL and NoSQL systems, and implement real-time data processing solutions.
+                </p>
+            </div>
+            
+            <!-- Performance Tuning -->
+            <div class="feature-card">
+                <div class="feature-icon glitch" data-icon="">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 class="feature-title">Performance & Scaling</h3>
+                <p class="feature-description">
+                    Optimize database performance and scale to millions of operations. Master indexing strategies, query optimization, replication, and sharding techniques.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Button container -->
+        <div class="cyberpunk-btn-container">
+            <button class="cyberpunk-btn">Start Learning Now</button>
+        </div>
+    </div>
+
+    <script>
+        // Create data stream effects
+        function createDataStream() {
+            const streamContainer = document.getElementById('data-stream');
+            const streamCount = 20;
+            
+            for (let i = 0; i < streamCount; i++) {
+                const streamLine = document.createElement('div');
+                streamLine.classList.add('stream-line');
+                
+                // Random properties
+                const topPos = Math.random() * 100;
+                const width = 20 + Math.random() * 80;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 4;
+                const hue = Math.random() > 0.5 ? 300 : 190; // Purple or teal
+                
+                streamLine.style.top = `${topPos}%`;
+                streamLine.style.width = `${width}%`;
+                streamLine.style.animationDelay = `-${delay}s`;
+                streamLine.style.animationDuration = `${duration}s`;
+                streamLine.style.background = `linear-gradient(90deg, transparent, hsl(${hue}, 100%, 60%), transparent)`;
+                
+                streamContainer.appendChild(streamLine);
+            }
+        }
+        
+        // Create database graphic
+        function createDatabaseGraphic() {
+            const dbContainer = document.getElementById('database-graphic');
+            const towerCount = 5;
+            const towerWidth = 30;
+            const spacing = 45;
+            
+            for (let i = 0; i < towerCount; i++) {
+                const tower = document.createElement('div');
+                tower.classList.add('database-tower');
+                
+                // Position towers
+                const leftPos = i * spacing;
+                const height = 40 + Math.random() * 100;
+                const delay = Math.random() * 2;
+                
+                tower.style.left = `${leftPos}px`;
+                tower.style.height = `${height}px`;
+                tower.style.animationDelay = `-${delay}s`;
+                
+                // Different heights for visual interest
+                if (i === 1 || i === 3) tower.style.height = `${height * 0.8}px`;
+                if (i === 2) tower.style.height = `${height * 1.2}px`;
+                
+                dbContainer.appendChild(tower);
+            }
+        }
+        
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createDataStream();
+            createDatabaseGraphic();
+            
+            // Add glitch effects on hover to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.classList.add('glitch-active');
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    const icon = card.querySelector('.feature-icon');
+                    icon.classList.remove('glitch-active');
+                });
+            });
+            
+            // Add pulse effect to button on hover
+            const cyberpunkBtn = document.querySelector('.cyberpunk-btn');
+            cyberpunkBtn.addEventListener('mouseenter', () => {
+                cyberpunkBtn.style.animation = 'pulse 0.5s infinite alternate';
+            });
+            
+            cyberpunkBtn.addEventListener('mouseleave', () => {
+                cyberpunkBtn.style.animation = '';
+            });
+        });
+    </script>
+</body>
+</html>
